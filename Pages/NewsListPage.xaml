@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NewsApp.Pages.NewsListPage">
+
+    <Grid Padding="10">
+        <CollectionView x:Name="CvNews"
+                        SelectionMode="Single"
+                        EmptyView="No news articles found.">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeThickness="1"
+                            Padding="10"
+                            Margin="5">
+                        <Grid ColumnDefinitions="100,*"
+                              ColumnSpacing="10">
+
+                            <Image Grid.Column="0"
+                                   Source="{Binding Image}"
+                                   HeightRequest="80"
+                                   WidthRequest="100"
+                                   Aspect="AspectFill" />
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Title}"
+                                   VerticalOptions="Center"
+                                   FontSize="16"
+                                   LineBreakMode="WordWrap" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
